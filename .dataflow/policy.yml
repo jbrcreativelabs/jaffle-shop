@@ -1,0 +1,28 @@
+# .dataflow/policy.yml
+
+naming_conventions:
+  staging_prefix: "stg_"
+  intermediate_prefix: "int_"
+  fact_prefix: "fct_"
+  dimension_prefix: "dim_"
+
+materialization_defaults:
+  staging: "view"
+  intermediate: "ephemeral"
+  marts: "table"
+
+sql_style:
+  case: "upper"
+  banned_patterns:
+    - "SELECT *"
+    - "CROSS JOIN"
+
+test_defaults:
+  - type: "not_null"
+    on_columns_matching: "_id$"
+  - type: "unique"
+    on_columns_matching: "_id$"
+
+safety_rules:
+  confirm_deletes: true
+  max_files_changed: 10
