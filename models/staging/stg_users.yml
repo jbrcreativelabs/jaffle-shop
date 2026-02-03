@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw_app
+    schema: raw_app
+    tables:
+      - name: users
+
+models:
+  - name: stg_users
+    description: 'Staging model for raw_app.users.'
+    columns: []
